@@ -45,7 +45,7 @@ export default function TemplateView({ children }) {
           <img
             className={styles.imgNewsNexusLogo}
             src="/images/logoWhiteBackground.png"
-            alt="NewsNexus Logo"
+            alt="Samurai 03 Logo"
           />
         </div>
         <div className={styles.divHeaderMiddle}>
@@ -104,17 +104,13 @@ export default function TemplateView({ children }) {
               label="Home"
             />
 
-
-<NavBarSideLink
+            <NavBarSideLink
               href="/chat/welcome"
               iconFilenameAndPath="/images/menu/comments-regular-full.svg"
               label="Welcome"
               // onEnterFunction={() => dispatch(logoutUser())}
               currentPath={currentPath}
             />
-
-
-
 
             {/* Manage DB */}
             {userReducer.isAdmin && (
@@ -146,7 +142,6 @@ export default function TemplateView({ children }) {
                 />
               </NavBarSideDropdown>
             )}
-
 
             <NavBarSideLink
               href="/login"

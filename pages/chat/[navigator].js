@@ -7,9 +7,9 @@ export default function Navigator() {
 
   const NavigatorComponent = dynamic(() => {
     if (navigator === "welcome") {
-      return import(`../../components/Chat/Welcome`).catch(
-        () => () => <p>Welcome Not Found</p>
-      );
+      return import(`../../components/Chat/SamuraiChat`).catch(() => () => (
+        <p>Welcome Not Found</p>
+      ));
     } else {
       return Promise.resolve(() => <p>Something else Not Found</p>);
     }

@@ -1,3 +1,37 @@
+.main {
+  /* background-color: red; */
+  display: flex;
+  /* flex-direction: column; */
+  justify-content: center;
+  /* align-items: center; */
+  height: 100vh;
+}
+.divMain {
+  /* background-color: green; */
+  width: 90%;
+  padding-bottom: 5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.divUploadGroupSuper {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  border: 1px solid gray;
+  border-radius: 12px;
+  padding: 1rem;
+  justify-content: space-between;
+}
+.divManageUserContextDataFiles {
+  width: 50%;
+}
+.divUploadGroup {
+  width: 50%;
+  /* border: 1px solid gray;
+  border-radius: 12px;
+  padding: 1rem; */
+}
 .form {
   width: 100%;
   max-width: 500px;
@@ -72,17 +106,20 @@
 /* ===== Chat ===== */
 
 .divChatGroup {
-  margin-top: 28px;
+  /* margin-top: 28px; */
   width: 100%;
-  max-width: 700px;
+  /* max-width: 700px; */
   display: flex;
   flex-direction: column;
   gap: 12px;
+  border: 1px solid gray;
+  border-radius: 12px;
+  padding: 1rem;
 }
 
 .divChatHistory {
-  height: 10rem;                /* as requested */
-  overflow: auto;               /* scrollable */
+  min-height: 15rem; /* as requested */
+  overflow: auto; /* scrollable */
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -90,6 +127,7 @@
   border: 1px solid #e4e6eb;
   border-radius: 10px;
   background: #fafbfc;
+  /* width: 100%; */
 }
 
 /* Base bubble */
@@ -104,19 +142,19 @@
 
 /* User (right-aligned, gray-ish font) */
 .fromUser {
-  align-self: flex-end;            /* right side */
-  color: #4b5563;                  /* gray-ish text */
-  background: #eef0f3;             /* light gray bubble */
+  align-self: flex-end; /* right side */
+  color: #4b5563; /* gray-ish text */
+  background: #eef0f3; /* light gray bubble */
   border: 1px solid #e1e4e8;
   font-weight: 500;
 }
 
 /* Samurai (left-aligned, bold) */
 .fromSamurai {
-  align-self: flex-start;          /* left side */
+  align-self: flex-start; /* left side */
   background: #ffffff;
   border: 1px solid #e1e4e8;
-  font-weight: 700;                /* bold */
+  font-weight: 700; /* bold */
   color: #0f172a;
 }
 
@@ -137,11 +175,11 @@
 
 .chatInput:focus {
   border-color: #007bff;
-  box-shadow: 0 0 0 3px rgba(0,123,255,0.12);
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.12);
 }
 
 .chatSendButton {
-  width: auto;              /* don’t stretch full width in chat area */
+  width: auto; /* don’t stretch full width in chat area */
   padding: 10px 16px;
 }
 

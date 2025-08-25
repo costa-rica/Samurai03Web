@@ -73,7 +73,7 @@ export default function Login() {
           <img
             className={styles.imgNewsNexusLogo}
             src="/images/logoWhiteBackground.png"
-            alt="NewsNexus Logo"
+            alt="Samurai 03 Logo"
           />
           <h1 className={styles.h1PageTitle}>Register</h1>
 

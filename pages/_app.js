@@ -24,7 +24,7 @@ function App({ Component, pageProps }) {
       <Provider store={store}>
         <PersistGate persistor={persistor}>
           <Head>
-            <title>Samurai 02</title>
+            <title>Samurai 03</title>
             {/* <link rel="icon" href="/favicon_io/favicon.ico" /> */}
             <link rel="icon" href="/faviconSamurai.ico" />
           </Head>

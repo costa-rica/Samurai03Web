@@ -10,9 +10,7 @@ export default function Login() {
   const [isOpenModalWarning, setIsOpenModalWarning] = useState(false);
   const [requestResponseMessage, setRequestResponseMessage] = useState("");
   const [email, emailSetter] = useState(
-    process.env.NEXT_PUBLIC_MODE === "workstation"
-      ? "nrodrig1@gmail.com"
-      : ""
+    process.env.NEXT_PUBLIC_MODE === "workstation" ? "nrodrig1@gmail.com" : ""
   );
   const [password, passwordSetter] = useState(
     process.env.NEXT_PUBLIC_MODE === "workstation" ? "test" : ""
@@ -86,7 +84,6 @@ export default function Login() {
     }
   };
 
-
   return (
     <div>
       <main className={styles.main}>
@@ -94,7 +91,7 @@ export default function Login() {
           <img
             className={styles.imgNewsNexusLogo}
             src="/images/logoWhiteBackground.png"
-            alt="NewsNexus Logo"
+            alt="Samurai 03 Logo"
           />
           <h1 className={styles.h1PageTitle}>Login</h1>
 
