@@ -214,11 +214,6 @@ export default function SamuraiChat() {
     const trimmed = chatInput.trim();
     if (!trimmed) return;
 
-    // const nextId = messageHistoryArray.length
-    //   ? Math.max(...messageHistoryArray.map((m) => m.id)) + 1
-    //   : 1;
-    // const userMsg = { id: nextId, role: "user", content: trimmed };
-
     const response = await fetch(
       `${process.env.NEXT_PUBLIC_API_BASE_URL}/chat/langflow`,
       {
@@ -248,17 +243,49 @@ export default function SamuraiChat() {
       // resJson.email = email;
       try {
         console.log("resJson", JSON.stringify(resJson));
-        // dispatch(loginUser(resJson));
-        // router.push("/chat/welcome");
         setMessageHistoryArray(resJson.messageHistoryArray);
         setConversationId(resJson.conversationId);
+        setChatInput("");
       } catch (error) {
         console.error("Error logging in:", error.message);
-        // setRequestResponseMessage("There's a problem with the website");
-        // setIsOpenModalWarning(true);
       }
-      // setMessageHistoryArray(prev => [...prev, userMsg, botMsg]);
-      // setChatInput("");
+    } else {
+      const errorMessage =
+        resJson?.error || `There was a server error: ${response.status}`;
+      console.error(errorMessage);
+    }
+  };
+
+  const handleRefreshConversation = async () => {
+    const response = await fetch(
+      `${process.env.NEXT_PUBLIC_API_BASE_URL}/chat/conversation/${conversationId}`,
+      {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${userReducer.token}`,
+          "Content-Type": "application/json",
+        },
+      }
+    );
+
+    let resJson = null;
+    const contentType = response.headers.get("Content-Type");
+
+    if (contentType?.includes("application/json")) {
+      resJson = await response.json();
+    }
+
+    if (response.ok) {
+      // if (resJson.user.isAdminForKvManagerWebsite) {
+      console.log(resJson);
+      // resJson.email = email;
+      try {
+        console.log("resJson", JSON.stringify(resJson));
+        setMessageHistoryArray(resJson.messageHistoryArray);
+        // setConversationId(resJson.conversationId);
+      } catch (error) {
+        console.error("Error logging in:", error.message);
+      }
     } else {
       const errorMessage =
         resJson?.error || `There was a server error: ${response.status}`;
@@ -331,22 +358,48 @@ export default function SamuraiChat() {
 
           {/* ===== CHAT ===== */}
           <div className={styles.divChatGroup}>
+            <div className={styles.divConversationGroup}>
+              <h3>Conversation</h3>
+              <input
+                type="text"
+                placeholder="Conversation ID"
+                value={conversationId}
+                onChange={(e) => setConversationId(e.target.value)}
+                className={styles.inputField}
+              />
+              <button
+                type="button"
+                className={styles.submitButton}
+                onClick={handleRefreshConversation}
+              >
+                Refresh
+              </button>
+            </div>
+
             <div
               className={styles.divChatHistory}
               role="log"
               aria-live="polite"
             >
-              {messageHistoryArray.length > 0 &&
-                messageHistoryArray.map((m) => (
+              {messageHistoryArray.map((m, idx) => {
+                const role = typeof m?.role === "string" ? m.role : "assistant";
+                const content =
+                  typeof m?.content === "string"
+                    ? m.content
+                    : m?.content != null
+                    ? JSON.stringify(m.content)
+                    : "";
+                return (
                   <div
-                    key={m.id}
+                    key={m?.id ?? idx}
                     className={`${styles.message} ${
-                      m.role === "user" ? styles.fromUser : styles.fromSamurai
+                      role === "user" ? styles.fromUser : styles.fromSamurai
                     }`}
                   >
-                    {m}
+                    {content}
                   </div>
-                ))}
+                );
+              })}
             </div>
 
             <form
